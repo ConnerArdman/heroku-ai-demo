@@ -30,6 +30,9 @@ app.post('/api/chat', async (req, res) => {
     const url = `${baseUrl.replace(/\/$/, '')}/v1/agents/heroku`;
     const payload = {
       model: 'claude-4-sonnet',
+      tools: [
+        { type: 'mcp', name: 'code_exec_python' }
+      ],
       messages: clientMessages
     };
 
