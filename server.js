@@ -7,8 +7,8 @@ dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 3000;
-const apiKey = process.env.HEROKU_API_KEY || process.env.INFERENCE_KEY;
-const baseUrl = process.env.HEROKU_AI_BASE_URL || process.env.INFERENCE_URL;
+const apiKey = process.env.INFERENCE_KEY;
+const baseUrl = process.env.INFERENCE_URL;
 
 app.use(cors());
 app.use(express.json());
@@ -22,7 +22,7 @@ app.post('/api/chat', async (req, res) => {
   }
 
   if (!apiKey || !baseUrl) {
-    res.status(500).json({ error: 'Server not configured. Missing HEROKU_API_KEY and/or HEROKU_AI_BASE_URL.' });
+    res.status(500).json({ error: 'Server not configured. Missing INFERENCE_KEY and/or INFERENCE_URL.' });
     return;
   }
 
