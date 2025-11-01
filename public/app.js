@@ -1,3 +1,9 @@
+/*
+  This file is meant for demonstration purposes only. It is not intended for production use.
+  It is a simple chatbot that uses the Managed Inference API to generate responses. Much
+  of this code is janky, AI generated, and not production-ready.
+*/
+
 const chatEl = document.getElementById('chat');
 const formEl = document.getElementById('chat-form');
 const inputEl = document.getElementById('message');
